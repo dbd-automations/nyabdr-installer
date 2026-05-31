@@ -4,7 +4,14 @@ One-command installer for the [`nyabdr-internal`](https://github.com/dbd-automat
 
 ## Install
 
-In Terminal:
+In Terminal (recommended — you can inspect the script before running it):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dbd-automations/nyabdr-installer/main/install.sh -o /tmp/nyabdr-install.sh
+bash /tmp/nyabdr-install.sh
+```
+
+Or as a single pipe (works fine — the script re-opens `/dev/tty` so PAT prompts still function):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dbd-automations/nyabdr-installer/main/install.sh | bash

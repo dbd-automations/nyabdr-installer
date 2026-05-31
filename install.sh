@@ -7,6 +7,13 @@
 
 set -euo pipefail
 
+# If we were invoked via `curl … | bash`, stdin is the script pipe — not the terminal.
+# Re-open stdin from /dev/tty so interactive prompts (PAT entry) work. If there's no tty
+# (e.g. a CI environment), leave it alone; the script will fall back to env vars.
+if [[ ! -t 0 ]] && [[ -e /dev/tty ]]; then
+  exec </dev/tty
+fi
+
 # ---------- colours ----------
 if [[ -t 1 ]]; then
   BOLD=$'\033[1m'; DIM=$'\033[2m'; RED=$'\033[31m'; GREEN=$'\033[32m'; YELLOW=$'\033[33m'; BLUE=$'\033[34m'; RESET=$'\033[0m'
